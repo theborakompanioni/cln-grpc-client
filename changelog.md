@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - test: update testcontainers from v1.20.4 to v1.21.4 (support for docker engine >= 29)
 - test: run integration tests against cln v26.12.1 (official `elementsproject/lightningd` image)
 - build: deploy releases and snapshots to maven central with jreleaser, see `deploy.md`
+- build: integration tests run against the cln version from `clnVersion`, switch with `just update-cln <version>` or `just update-cln-latest`
 
 ### Fixed
 - build: generated sources were registered with bogus source directories

@@ -1,8 +1,7 @@
 
 org.tbk.spring.testcontainer.cln:
   enabled: true
-  # keep in sync with `clnVersion` in versions.gradle
-  image: 'elementsproject/lightningd:v26.12.1'
+  # `image` is set by the gradle `integrationTest` task from `clnVersion` in versions.gradle
   environment:
     # the image's entrypoint passes `--network=${LIGHTNINGD_NETWORK}` (default: bitcoin) to lightningd
     LIGHTNINGD_NETWORK: regtest
