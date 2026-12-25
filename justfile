@@ -79,6 +79,41 @@ update-lockfiles:
 rebuild-proto:
     @./gradlew cleanClnProtoDirs generateProto --rerun-tasks --no-parallel
 
+# switch to another cln release and regenerate the proto definitions, e.g. `just update-cln v26.12.1`
+[group("development")]
+update-cln version:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    # the integration tests run against the image of the same version, see `integrationTest` in cln-grpc-client-core
+    [[ "{{version}}" =~ ^v[0-9]+\.[0-9]+(\.[0-9]+)?$ ]] || { echo "error: not a cln release tag: '{{version}}' (expected e.g. 'v26.12.1')" >&2; exit 1; }
+    # check everything before touching the project: rebuild-proto deletes the current proto files first
+    for file in node.proto primitives.proto; do
+        curl -fsSL -o /dev/null "https://raw.githubusercontent.com/ElementsProject/lightning/{{version}}/cln-grpc/proto/$file" \
+          || { echo "error: cln-grpc/proto/$file not found for cln '{{version}}'" >&2; exit 1; }
+    done
+    docker manifest inspect "elementsproject/lightningd:{{version}}" > /dev/null \
+      || { echo "error: docker image 'elementsproject/lightningd:{{version}}' not found" >&2; exit 1; }
+    sed -i.bak "s/clnVersion = '[^']*'/clnVersion = '{{version}}'/" versions.gradle && rm versions.gradle.bak
+    grep -q "clnVersion = '{{version}}'" versions.gradle || { echo "error: could not set clnVersion in versions.gradle" >&2; exit 1; }
+    just --justfile "{{justfile()}}" rebuild-proto
+    echo "Updated to cln {{version}}. Next: add '- grpc: regenerate using cln {{version}}' to changelog.md and run 'just test-integration'."
+
+# switch to the latest cln release (the highest release tag, release candidates excluded), see `update-cln`
+[group("development")]
+update-cln-latest:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    latest=$(git ls-remote --tags --refs https://github.com/ElementsProject/lightning.git 'v*' \
+      | sed -n 's|.*refs/tags/||p' | grep -E '^v[0-9]+\.[0-9]+(\.[0-9]+)?$' | sort -V | tail -n 1)
+    [ -n "$latest" ] || { echo "error: could not determine the latest cln release" >&2; exit 1; }
+    current=$(sed -n "s/.*clnVersion = '\([^']*\)'.*/\1/p" versions.gradle)
+    if [ "$latest" = "$current" ]; then
+        echo "Already on the latest cln release: $current"
+        exit 0
+    fi
+    echo "Updating cln from $current to $latest"
+    just --justfile "{{justfile()}}" update-cln "$latest"
+
 # deploy a snapshot to maven central from this machine (see deploy.md), e.g. `just deploy-snapshot 25.3.0-SNAPSHOT`
 [group("release")]
 deploy-snapshot version: (_require-snapshot-version version)

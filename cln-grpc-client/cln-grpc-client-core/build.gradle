@@ -90,6 +90,12 @@ option java_multiple_files = true;
 
 generateProto.dependsOn(processClnProtoFiles)
 
+// run the integration tests against the cln version the client is generated from (system properties take
+// precedence over application-test.yml). the official image is tagged like the cln releases, e.g. `v26.12.1`.
+tasks.named('integrationTest') {
+    systemProperty 'org.tbk.spring.testcontainer.cln.image', "elementsproject/lightningd:${rootProject.ext.clnVersion}"
+}
+
 [
     prepareClnProtoDirs,
     cleanClnProtoDirs,
