@@ -8,15 +8,7 @@
          <trust file=".*-sources[.]jar" regex="true"/>
       </trusted-artifacts>
       <ignored-keys>
-         <ignored-key id="0DE2A6EBAF6DB53F" reason="Key couldn't be downloaded from any key server"/>
-         <ignored-key id="1D0690E353BE126D" reason="Key couldn't be downloaded from any key server"/>
-         <ignored-key id="4A6CE7EBC7F4F54B" reason="Key couldn't be downloaded from any key server"/>
-         <ignored-key id="54A43F3254868410" reason="Key couldn't be downloaded from any key server"/>
          <ignored-key id="74DAFDFD6DAE2441" reason="Key couldn't be downloaded from any key server"/>
-         <ignored-key id="9EB72C54FB72F2A7" reason="Key couldn't be downloaded from any key server"/>
-         <ignored-key id="BFF2EE42C8282E76" reason="Key couldn't be downloaded from any key server"/>
-         <ignored-key id="E126833F9CF64915" reason="Key couldn't be downloaded from any key server"/>
-         <ignored-key id="F5C81DE10A0B8ECC" reason="Key couldn't be downloaded from any key server"/>
       </ignored-keys>
       <trusted-keys>
          <trusted-key id="015479E1055341431B4545AB72475FD306B9CAB7">
@@ -29,11 +21,13 @@
             <trusting group="org.glassfish.jaxb" name="jaxb-bom" version="4.0.3"/>
             <trusting group="org.glassfish.jaxb" name="jaxb-bom" version="4.0.4"/>
             <trusting group="org.glassfish.jaxb" name="jaxb-bom" version="4.0.5"/>
+            <trusting group="org.glassfish.jaxb" name="jaxb-bom" version="4.0.9"/>
          </trusted-key>
          <trusted-key id="06D34ED6FF73DE368A772A781063FE98BCECB758">
             <trusting group="com.puppycrawl.tools" name="checkstyle" version="10.21.4"/>
             <trusting group="com.puppycrawl.tools" name="checkstyle" version="10.3.4"/>
             <trusting group="com.puppycrawl.tools" name="checkstyle" version="12.3.1"/>
+            <trusting group="com.puppycrawl.tools" name="checkstyle" version="14.5.0"/>
          </trusted-key>
          <trusted-key id="077E8893A6DCC33DD4A4D5B256E73BA9A0B592D0" group="^org[.]apache[.]logging($|([.].*))" regex="true"/>
          <trusted-key id="0785B3EFF60B1B1BEA94E0BB7C25280EAE63EBE5" group="^org[.]apache[.]httpcomponents($|([.].*))" regex="true"/>
@@ -43,12 +37,14 @@
             <trusting group="io.rest-assured" name="rest-assured-bom" version="5.4.0"/>
             <trusting group="io.rest-assured" name="rest-assured-bom" version="5.5.0"/>
             <trusting group="io.rest-assured" name="rest-assured-bom" version="5.5.1"/>
+            <trusting group="io.rest-assured" name="rest-assured-bom" version="5.5.7"/>
             <trusting group="org.awaitility"/>
          </trusted-key>
          <trusted-key id="0B1B71E813C226033B16D8C5F0D228D8FF31B515" group="^io[.]zipkin($|([.].*))" regex="true"/>
          <trusted-key id="0B743A794876D3C78AB542A118D239B1CBCD2236">
             <trusting group="org.glassfish.jersey" name="jersey-bom" version="3.1.1"/>
             <trusting group="org.glassfish.jersey" name="jersey-bom" version="3.1.10"/>
+            <trusting group="org.glassfish.jersey" name="jersey-bom" version="3.1.11"/>
             <trusting group="org.glassfish.jersey" name="jersey-bom" version="3.1.3"/>
             <trusting group="org.glassfish.jersey" name="jersey-bom" version="3.1.5"/>
             <trusting group="org.glassfish.jersey" name="jersey-bom" version="3.1.8"/>
@@ -74,16 +70,19 @@
          <trusted-key id="184454FAD8697760F3E00D2E4A51A45B944FFD51" group="org.apache.tika"/>
          <trusted-key id="19BEAB2D799C020F17C69126B16698A4ADF4D638" group="org.checkerframework" name="checker-qual"/>
          <trusted-key id="1A55F091AD28C07F831FA44D7905DE25C78AD456" group="com.google.protobuf"/>
+         <trusted-key id="1A75005E142192223D6A7C3B76E0008D166740A8" group="org.mongodb" name="mongodb-driver-bom" version="5.5.2"/>
          <trusted-key id="1AA8CF92D409A73393D0B736BFF2EE42C8282E76">
             <trusting group="org.apache.activemq" name="activemq-bom" version="6.1.3"/>
             <trusting group="org.apache.activemq" name="activemq-bom" version="6.1.4"/>
             <trusting group="org.apache.activemq" name="activemq-bom" version="6.1.6"/>
+            <trusting group="org.apache.activemq" name="activemq-bom" version="6.1.8"/>
          </trusted-key>
          <trusted-key id="1CE75171AC34E8E0FB1002D357376543CEF65875" group="com.datastax.oss" name="java-driver-bom" version="4.17.0"/>
          <trusted-key id="1D04A424F505394DBED15D451D0690E353BE126D" group="net.minidev"/>
          <trusted-key id="1DBB44E80F61493D6369B5FB95C15058A5EDA4F1">
             <trusting group="com.google.gradle" name="osdetector-gradle-plugin" version="1.7.3"/>
             <trusting group="com.google.protobuf" name="protobuf-gradle-plugin" version="0.10.0"/>
+            <trusting group="com.google.protobuf" name="protobuf-gradle-plugin" version="0.10.1"/>
          </trusted-key>
          <trusted-key id="1EE2E8230365CBF844351FE6134A8CD6A0239B74" group="^com[.]netflix[.]nebula($|([.].*))" regex="true"/>
          <trusted-key id="223D3A74B068ECA354DC385CE126833F9CF64915" group="org.apache.xbean"/>
@@ -94,6 +93,7 @@
          </trusted-key>
          <trusted-key id="28118C070CB22A0175A2E8D43D12CA2AC19F3181">
             <trusting group="org.codehaus.woodstox" name="stax2-api" version="4.2.2"/>
+            <trusting group="org.codehaus.woodstox" name="stax2-api" version="4.3.0"/>
             <trusting group="^com[.]fasterxml($|([.].*))" regex="true"/>
          </trusted-key>
          <trusted-key id="28417C95E8906D108392822354A43F3254868410" group="org.apache.activemq"/>
@@ -115,6 +115,7 @@
          <trusted-key id="2FC53E6B1F681184F4CCD637F5C81DE10A0B8ECC">
             <trusting group="org.yaml" name="snakeyaml" version="2.3"/>
             <trusting group="org.yaml" name="snakeyaml" version="2.4"/>
+            <trusting group="org.yaml" name="snakeyaml" version="2.5"/>
          </trusted-key>
          <trusted-key id="32118CF76C9EC5D918E54967CA80D1F0EB6CA4BA" group="org.codehaus.mojo"/>
          <trusted-key id="34441E504A937F43EB0DAEF96A65176A0FB1CD0B">
@@ -123,16 +124,23 @@
          </trusted-key>
          <trusted-key id="34D6FF19930ADF43AC127792A50569C7CA7FA1F0" group="com.jcraft"/>
          <trusted-key id="355022257551EAB126D75616E8070AF0053AAC0D" group="io.github.theborakompanioni"/>
-         <trusted-key id="3690C240CE51B4670D30AD1C38EE757D69184620" group="org.tukaani" name="xz" version="1.10"/>
+         <trusted-key id="3690C240CE51B4670D30AD1C38EE757D69184620">
+            <trusting group="org.tukaani" name="xz" version="1.10"/>
+            <trusting group="org.tukaani" name="xz" version="1.12"/>
+         </trusted-key>
          <trusted-key id="3DB8CCBCCF07EE368F7C48D6F41830B875BB8633" group="org.apache.activemq"/>
          <trusted-key id="3F05DDA9F317301E927136D417A27CE7A60FF5F0">
             <trusting group="io.opentelemetry" name="opentelemetry-bom" version="1.25.0"/>
             <trusting group="io.opentelemetry" name="opentelemetry-bom" version="1.31.0"/>
             <trusting group="io.opentelemetry" name="opentelemetry-bom" version="1.37.0"/>
             <trusting group="io.opentelemetry" name="opentelemetry-bom" version="1.43.0"/>
+            <trusting group="io.opentelemetry" name="opentelemetry-bom" version="1.49.0"/>
          </trusted-key>
          <trusted-key id="3F2A008A91D11A7FAC4A0786F13D3E721D56BD54" group="org.reflections" name="reflections" version="0.10.2"/>
-         <trusted-key id="41CD49B4EF5876F9E9F691DABAC30622339994C4" group="org.jspecify" name="jspecify" version="1.0.0"/>
+         <trusted-key id="41CD49B4EF5876F9E9F691DABAC30622339994C4">
+            <trusting group="org.jspecify" name="jspecify" version="1.0.0"/>
+            <trusting group="org.jspecify" name="jspecify" version="1.0.1"/>
+         </trusted-key>
          <trusted-key id="41D266DB4427983A1A4AFB0C3684155E9365C30E">
             <trusting group="com.jayway.jsonpath" name="json-path" version="2.8.0"/>
             <trusting group="com.jayway.jsonpath" name="json-path" version="2.9.0"/>
@@ -147,7 +155,10 @@
          </trusted-key>
          <trusted-key id="475F3B8E59E6E63AA78067482C7B12F2A511E325" group="org.slf4j"/>
          <trusted-key id="47FF105DF431FF5416B821FEAECDB81D38EA9C89" group="org.commonmark"/>
-         <trusted-key id="485E371CB07EABE6D5778D4B0C27E8FAC93B3B19" group="jakarta.mail" name="jakarta.mail-api" version="2.1.3"/>
+         <trusted-key id="485E371CB07EABE6D5778D4B0C27E8FAC93B3B19">
+            <trusting group="jakarta.mail" name="jakarta.mail-api" version="2.1.3"/>
+            <trusting group="jakarta.mail" name="jakarta.mail-api" version="2.1.5"/>
+         </trusted-key>
          <trusted-key id="48B086A7D843CFA258E83286928FBF39003C0425">
             <trusting group="io.micrometer"/>
             <trusting group="io.projectreactor"/>
@@ -183,6 +194,7 @@
             <trusting group="org.eclipse.jetty.ee10" name="jetty-ee10-bom" version="12.0.5"/>
          </trusted-key>
          <trusted-key id="59A8E169739301FD48139CA00E325BECB6962A24" group="jakarta.annotation" name="jakarta.annotation-api" version="2.1.1"/>
+         <trusted-key id="5DD80B0DDCCBE005F0A47FD66751E1A6E2001B8D" group="com.squareup.okhttp3" name="okhttp-bom" version="5.5.0"/>
          <trusted-key id="60200AC4AE761F1614D6C46766D68DAA073BE985">
             <trusting group="ch.qos.logback"/>
             <trusting group="org.slf4j"/>
@@ -193,11 +205,16 @@
          <trusted-key id="694621A7227D8D5289699830ABE9F3126BB741C1" group="com.google.guava"/>
          <trusted-key id="696B6199A2A9D8C29CE78CC0D041CAD2E452550F" group="com.google.protobuf"/>
          <trusted-key id="6A814B1F869C2BBEAB7CB7271A2A1C94BDE89688" group="org.apache.maven"/>
+         <trusted-key id="6A93161EB1990E8346E7BA2B23738DFD7C40DE43" group="org.xmlunit"/>
          <trusted-key id="6DD3B8C64EF75253BEB2C53AD908A43FB7EC07AC">
             <trusting group="jakarta.activation" name="jakarta.activation-api" version="2.1.2"/>
             <trusting group="jakarta.activation" name="jakarta.activation-api" version="2.1.3"/>
+            <trusting group="jakarta.activation" name="jakarta.activation-api" version="2.1.4"/>
          </trusted-key>
-         <trusted-key id="6E7F910017655622A899639EE7D88DB8427DE651" group="org.testcontainers" name="testcontainers" version="1.21.4"/>
+         <trusted-key id="6E7F910017655622A899639EE7D88DB8427DE651">
+            <trusting group="org.testcontainers" name="testcontainers" version="1.21.4"/>
+            <trusting group="org.testcontainers" name="testcontainers-bom" version="1.21.4"/>
+         </trusted-key>
          <trusted-key id="6F538074CCEBF35F28AF9B066A0975F8B1127B83" group="org.jetbrains.kotlin"/>
          <trusted-key id="7616EB882DAF57A11477AAF559A252FB1199D873" group="com.google.code.findbugs" name="jsr305" version="3.0.2"/>
          <trusted-key id="798E2DA37E70DAE0EA9E498CA388C395AAFB80F8" group="io.dropwizard.metrics"/>
@@ -224,6 +241,7 @@
             <trusting group="org.dom4j" name="dom4j" version="2.1.4"/>
             <trusting group="org.dom4j" name="dom4j" version="2.2.0"/>
          </trusted-key>
+         <trusted-key id="8FCD23073248F3C28EF9F80380EF47E549604C05" group="jaxen"/>
          <trusted-key id="9038E36D3B5632F18079F732D0A934077C5D108E" group="io.github.openfeign.form"/>
          <trusted-key id="982C26A0C156D986CC2AD19E3FBA8E8E719022D7" group="org.jboss" name="jboss-parent" version="39"/>
          <trusted-key id="9857C388D7D1D9D031274CD0A5DEF5A76F94A471">
@@ -231,7 +249,10 @@
             <trusting group="com.github.spotbugs.snom" name="spotbugs-gradle-plugin" version="5.2.5"/>
          </trusted-key>
          <trusted-key id="998AF0E2B935996F5CEBD56B9B1FDA9F3C062231" group="org.apache" name="apache" version="6"/>
-         <trusted-key id="9AC5712CABE9635B65663AB0711C0A9A896FE336" group="com.github.luben" name="zstd-jni" version="1.5.7-4"/>
+         <trusted-key id="9AC5712CABE9635B65663AB0711C0A9A896FE336">
+            <trusting group="com.github.luben" name="zstd-jni" version="1.5.7-25"/>
+            <trusting group="com.github.luben" name="zstd-jni" version="1.5.7-4"/>
+         </trusted-key>
          <trusted-key id="9B32CBC0F3F6BA4C13D611FC21871D2A9AB66A31">
             <trusting group="io.rsocket" name="rsocket-bom" version="1.1.3"/>
             <trusting group="io.rsocket" name="rsocket-bom" version="1.1.5"/>
@@ -267,6 +288,7 @@
             <trusting group="org.apache.commons"/>
          </trusted-key>
          <trusted-key id="B801E2F8EF035068EC1139CC29579F18FA8FD93B" group="com.google.j2objc" name="j2objc-annotations" version="1.3"/>
+         <trusted-key id="B8CC3E35FFE7FD1BE776F15EA500607F1E9C0457" group="org.apache.pulsar" name="pulsar-client-reactive-bom" version="0.6.0"/>
          <trusted-key id="BC87A3FD0A54480F0BADBEBD21939FF0CA2A6567" group="org.apache.commons" name="commons-parent" version="50"/>
          <trusted-key id="BCA4A1F28F699C64A8778B1D135156BB9CC01C4C" group="org.twitter4j" name="twitter4j-core" version="4.1.2"/>
          <trusted-key id="BCFAFCDCFBA4061F1F6027C6CC85D9CC1857229B" group="org.seleniumhq.selenium" name="selenium-bom" version="4.19.1"/>
@@ -275,11 +297,13 @@
             <trusting group="com.google.j2objc" name="j2objc-annotations" version="3.0.0"/>
          </trusted-key>
          <trusted-key id="BE685132AFD2740D9095F9040CC0B712FEE75827" group="org.assertj"/>
+         <trusted-key id="BF2E37DBA062D5924369DC1ECA2978625C163694" group="org.jreleaser"/>
          <trusted-key id="C3259D20DAEC4ACE6D57CC83340B090F727518D8" group="com.google.j2objc" name="j2objc-annotations" version="3.1"/>
          <trusted-key id="C663D2F64DA2CA09DB28D9ABD3FA67D522C55256">
             <trusting group="org.apache.pulsar" name="pulsar-bom" version="3.2.4"/>
             <trusting group="org.apache.pulsar" name="pulsar-bom" version="3.3.2"/>
             <trusting group="org.apache.pulsar" name="pulsar-bom" version="3.3.5"/>
+            <trusting group="org.apache.pulsar" name="pulsar-bom" version="4.0.11"/>
          </trusted-key>
          <trusted-key id="C6F7D1C804C821F49AF3BFC13AD93C3C677A106E">
             <trusting group="io.perfmark" name="perfmark-api" version="0.26.0"/>
@@ -305,6 +329,7 @@
             <trusting group="org.projectlombok" name="lombok" version="1.18.34"/>
             <trusting group="org.projectlombok" name="lombok" version="1.18.36"/>
             <trusting group="org.projectlombok" name="lombok" version="1.18.46"/>
+            <trusting group="org.projectlombok" name="lombok" version="1.18.48"/>
          </trusted-key>
          <trusted-key id="D54A395B5CF3F86EB45F6E426B1B008864323B92" group="org.antlr"/>
          <trusted-key id="D6F1BC78607808EC8E9F69437A8860944FAD5F62" group="org.apache.commons" name="commons-parent" version="34"/>
@@ -322,6 +347,7 @@
          </trusted-key>
          <trusted-key id="E3A9F95079E84CE201F7CF60BEDE11EAF1164480" group="org.hamcrest"/>
          <trusted-key id="E5C3B1929191DF06136CCB2B164779204E106A76" group="org.javassist" name="javassist" version="3.28.0-GA"/>
+         <trusted-key id="E74BC778A315F77D0E89E42FEE5F0C3805A24B16" group="io.prometheus"/>
          <trusted-key id="E77417AC194160A3FABD04969A259C7EE636C5ED" group="com.google.errorprone"/>
          <trusted-key id="E7DC75FC24FB3C8DFE8086AD3D5839A2262CBBFB">
             <trusting group="org.jetbrains.kotlinx"/>
@@ -338,13 +364,23 @@
          <trusted-key id="F0C6F963AE4C1E0465E5EF4B2E55C136C4729D19" group="^io[.]freefair($|([.].*))" regex="true"/>
          <trusted-key id="F0E31196852A34F8855710BD4A6CE7EBC7F4F54B" group="io.prometheus"/>
          <trusted-key id="F1D5F6A91C86B0702CD0734BCCC55C5167419ADB" group="org.jreleaser"/>
-         <trusted-key id="F23E6F40ED06B8E0B269523C0DE2A6EBAF6DB53F" group="org.seleniumhq.selenium" name="selenium-bom" version="4.14.1"/>
+         <trusted-key id="F23E6F40ED06B8E0B269523C0DE2A6EBAF6DB53F">
+            <trusting group="org.seleniumhq.selenium" name="selenium-bom" version="4.14.1"/>
+            <trusting group="org.seleniumhq.selenium" name="selenium-bom" version="4.31.0"/>
+         </trusted-key>
          <trusted-key id="F254B35617DC255D9344BCFA873A8E86B4372146">
             <trusting group="org.apache"/>
             <trusting group="org.codehaus.plexus"/>
             <trusting group="^org[.]eclipse[.]jetty($|([.].*))" regex="true"/>
          </trusted-key>
-         <trusted-key id="F4DD59C90148BDC52BEB90A4530AA5F25C25011F" group="^org[.]apache($|([.].*))" regex="true"/>
+         <trusted-key id="F43BD1DCA7D5F5AFF5BBEC1EA4B9C195907CB45B" group="org.apache.cassandra" name="java-driver-bom" version="4.19.3"/>
+         <trusted-key id="F4DD59C90148BDC52BEB90A4530AA5F25C25011F">
+            <trusting group="commons-codec"/>
+            <trusting group="commons-io"/>
+            <trusting group="commons-logging" name="commons-logging" version="1.4.0"/>
+            <trusting group="commons-net"/>
+            <trusting group="^org[.]apache($|([.].*))" regex="true"/>
+         </trusted-key>
          <trusted-key id="F5FEBA84EB26C56457B2CF819E31AB27445478DB" group="org.infinispan"/>
          <trusted-key id="FA77DCFEF2EE6EB2DEBEDD2C012579464D01C06A">
             <trusting group="org.codehaus.plexus"/>
@@ -405,6 +441,11 @@
             <sha256 value="25eafd96dae242b6b5a7108f55b2c14015b828daa5abe234289fd6e774a1ce57" origin="Generated by Gradle"/>
          </artifact>
       </component>
+      <component group="com.fasterxml.jackson" name="jackson-base" version="2.18.3">
+         <artifact name="jackson-base-2.18.3.pom">
+            <sha256 value="d5bbfd3c8445230e498b6092de809afd65cf504d013932dab7b3dfd6e9f3a4fd" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
       <component group="com.fasterxml.jackson" name="jackson-bom" version="2.14.1">
          <artifact name="jackson-bom-2.14.1.pom">
             <sha256 value="78fdf99e5050fc485f4117dab8cccbfb6fa6c68385eb5f38a09b655371d4a6cc" origin="Generated by Gradle"/>
@@ -428,6 +469,11 @@
       <component group="com.fasterxml.jackson" name="jackson-bom" version="2.17.2">
          <artifact name="jackson-bom-2.17.2.pom">
             <sha256 value="1f472b0bc2004d5cf421ac48871417f84189e78f35c049718387fd8b44fb9f32" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="com.fasterxml.jackson" name="jackson-bom" version="2.18.3">
+         <artifact name="jackson-bom-2.18.3.pom">
+            <sha256 value="f1d4c6aeb32118650c805fe9bbc5ee940fa8f2cd7d0f04fa4360551e9a27b290" origin="Generated by Gradle"/>
          </artifact>
       </component>
       <component group="com.fasterxml.jackson" name="jackson-parent" version="2.14">
@@ -463,6 +509,11 @@
       <component group="com.github.spotbugs" name="com.github.spotbugs.gradle.plugin" version="6.5.11">
          <artifact name="com.github.spotbugs.gradle.plugin-6.5.11.pom">
             <sha256 value="0c6a209a65316db979f32f5f3255c35f12e166583edb7862da414e0ee85998a6" origin="Generated by Gradle" reason="Artifact is not signed"/>
+         </artifact>
+      </component>
+      <component group="com.github.spotbugs" name="com.github.spotbugs.gradle.plugin" version="6.5.15">
+         <artifact name="com.github.spotbugs.gradle.plugin-6.5.15.pom">
+            <sha256 value="186c3169efbeb50284f9e9bfd4d2ee2376bec09fb13f178f920052f9c425cefd" origin="Generated by Gradle" reason="Artifact is not signed"/>
          </artifact>
       </component>
       <component group="com.github.spotbugs.snom" name="spotbugs-gradle-plugin" version="5.0.13">
@@ -645,6 +696,11 @@
             <sha256 value="100996f481c3431828ce07aa78120fcb238b74bcd6f4589b08356a45708b7fe0" origin="Generated by Gradle"/>
          </artifact>
       </component>
+      <component group="io.opentelemetry" name="opentelemetry-bom" version="1.49.0">
+         <artifact name="opentelemetry-bom-1.49.0.pom">
+            <pgp value="3F05DDA9F317301E927136D417A27CE7A60FF5F0"/>
+         </artifact>
+      </component>
       <component group="io.projectreactor" name="reactor-bom" version="2022.0.11">
          <artifact name="reactor-bom-2022.0.11.pom">
             <sha256 value="388fde9ddbb6d7a1d7e837b533fbb2885c778083b9163b68f5892364de17c4ec" origin="Generated by Gradle"/>
@@ -777,6 +833,11 @@
       <component group="nebula.lint" name="nebula.lint.gradle.plugin" version="21.2.2">
          <artifact name="nebula.lint.gradle.plugin-21.2.2.pom">
             <sha256 value="e29c4f370cfbfbbcfd1cf515a68fbbf1bd2fea04bb646b7718b4fb9c9781c979" origin="Generated by Gradle" reason="Artifact is not signed"/>
+         </artifact>
+      </component>
+      <component group="nebula.lint" name="nebula.lint.gradle.plugin" version="21.4.3">
+         <artifact name="nebula.lint.gradle.plugin-21.4.3.pom">
+            <sha256 value="accded10793f49b0232cb9ee8e993d2504b878eff6c7d38bfe7b0b68ae11919a" origin="Generated by Gradle" reason="Artifact is not signed"/>
          </artifact>
       </component>
       <component group="nebula.release" name="nebula.release.gradle.plugin" version="17.1.0">
@@ -1243,9 +1304,22 @@
             <sha256 value="d23fb89d1f2bd7a7b4bad6aabac1b36c32c3a11998f2f8ebe7cd6ebe2a274aea" origin="Generated by Gradle" reason="Artifact is not signed"/>
          </artifact>
       </component>
+      <component group="org.jreleaser" name="jreleaser-gradle-plugin" version="1.27.0">
+         <artifact name="jreleaser-gradle-plugin-1.27.0.jar">
+            <sha256 value="a0d252bd049bb20590410bc9204a4d1f53f42d6f5188862b882a1958cffa1986" origin="Generated by Gradle" reason="Artifact is not signed"/>
+         </artifact>
+         <artifact name="jreleaser-gradle-plugin-1.27.0.pom">
+            <sha256 value="cd778f00e1d8ff3d91dc6269d1f1734029b747861adddd1430a50feabccb3da2" origin="Generated by Gradle" reason="Artifact is not signed"/>
+         </artifact>
+      </component>
       <component group="org.jreleaser" name="org.jreleaser.gradle.plugin" version="1.20.0">
          <artifact name="org.jreleaser.gradle.plugin-1.20.0.pom">
             <sha256 value="4ddf8deafc5a320daed9ac3879a23fae371207d088a7e984744c4f091459b0d2" origin="Generated by Gradle" reason="Artifact is not signed"/>
+         </artifact>
+      </component>
+      <component group="org.jreleaser" name="org.jreleaser.gradle.plugin" version="1.27.0">
+         <artifact name="org.jreleaser.gradle.plugin-1.27.0.pom">
+            <sha256 value="372e51ef8a896526e1dc83daeb5d29a9e10bf9b68225770aa32d3e6058fb5007" origin="Generated by Gradle" reason="Artifact is not signed"/>
          </artifact>
       </component>
       <component group="org.junit" name="junit-bom" version="5.10.0">

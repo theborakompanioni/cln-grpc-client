@@ -6,10 +6,7 @@ sourceSets {
             // In addition to the default 'src/main/proto'
             srcDir file('src/main/java')
         }
-        java {
-            srcDir new File("${layout.buildDirectory}", '/generated/source/proto/main/java')
-            srcDir new File("${layout.buildDirectory}", '/generated/source/proto/main/grpc')
-        }
+        // generated java sources (incl. grpc stubs) are registered by the protobuf plugin itself
     }
 }
 configurations.configureEach {

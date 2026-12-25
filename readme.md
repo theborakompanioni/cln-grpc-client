@@ -56,7 +56,7 @@ implementation "io.github.theborakompanioni:cln-grpc-client-core:${clnGrpcClient
 ## Development
 
 ### Requirements
-- java >=17
+- java >=21
 - docker
 
 ### Build

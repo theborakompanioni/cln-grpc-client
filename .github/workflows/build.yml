@@ -5,6 +5,11 @@ on:
     branches:
       - master
       - devel
+  # release tags are built by calling this workflow from deploy.yml
+  workflow_call:
+
+permissions:
+  contents: read
 
 jobs:
 
@@ -15,7 +20,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
   build:
     needs: validation
@@ -24,6 +29,11 @@ jobs:
     strategy:
       matrix:
         java-version-file: [ '.sdkmanrc' ]
+
+    env:
+      # on release tags, use the tag as version (release tags have no "v" prefix, see deploy.md).
+      # must be passed to every gradle invocation, otherwise jars are rebuilt with a development version.
+      RELEASE_VERSION: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
 
     steps:
       - name: Checkout Code
@@ -40,7 +50,7 @@ jobs:
         run: java --version
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with:
           cache-read-only: ${{ github.ref != 'refs/heads/master' && github.ref != 'refs/heads/devel' }}
 
@@ -48,24 +58,17 @@ jobs:
         run: ./gradlew autoLintGradle
 
       - name: Build project
-        run: ./gradlew build spotbugsMain -x test
+        run: ./gradlew build spotbugsMain -x test ${RELEASE_VERSION:+"-Prelease.version=$RELEASE_VERSION"}
 
       - name: Unit Test
-        run: ./gradlew test
+        run: ./gradlew test ${RELEASE_VERSION:+"-Prelease.version=$RELEASE_VERSION"}
 
       - name: Integration Test
-        run: ./gradlew integrationTest
-
-      - name: Publish Candidate
-        if: |
-          startsWith(github.ref, 'refs/tags/v') &&
-          contains(github.ref, '-rc.')
-        run: ./gradlew --info --stacktrace -Prelease.useLastTag=true candidate
+        run: ./gradlew integrationTest ${RELEASE_VERSION:+"-Prelease.version=$RELEASE_VERSION"}
 
       - name: Upload Artifacts
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        if: |
-          startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.ref_type == 'tag'
         with:
           name: Package
           path: ./**/build/libs/*.jar

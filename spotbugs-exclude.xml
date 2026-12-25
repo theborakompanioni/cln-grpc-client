@@ -28,6 +28,12 @@
     </Match>
 
     <Match>
+        <!-- spring configuration classes keep references to injected (mutable) configuration properties by design -->
+        <Class name="~.*Configuration"/>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+    </Match>
+
+    <Match>
         <!-- prevents protobuf false positives, e.g. 'Useless control flow' in generated builder classes -->
         <Class name="~.*\$Builder"/>
         <Method name="maybeForceBuilderInitialization"/>

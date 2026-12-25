@@ -19,11 +19,11 @@ buildscript {
 plugins {
     id 'idea'
     id 'nebula.release' version '21.1.0'
-    id 'nebula.lint' version '21.2.2'
+    id 'nebula.lint' version '21.4.3'
     id 'com.netflix.nebula.project' version '13.1.2'
-    id 'org.jreleaser' version '1.20.0' apply false
-    id 'com.github.spotbugs' version '6.5.11' apply false
-    id 'io.freefair.lombok' version '9.5.0' apply false
+    id 'org.jreleaser' version '1.27.0' apply false
+    id 'com.github.spotbugs' version '6.5.15' apply false
+    id 'io.freefair.lombok' version '9.8.3' apply false
 }
 
 contacts {
@@ -112,8 +112,20 @@ subprojects {
         }
     }
 
+    // the spring boot bom must not manage classpaths of code quality tools, e.g. spotbugs needs
+    // a newer commons-lang3 than the bom provides: keep the versions requested by the tools themselves
+    configurations.matching { it.name in ['checkstyle', 'spotbugs', 'spotbugsPlugins'] }.configureEach {
+        resolutionStrategy.eachDependency { details ->
+            if (details.requested.version) {
+                details.useVersion(details.requested.version)
+            }
+        }
+    }
+
     dependencyManagement {
         imports {
+            // manages testcontainers >= 1.21.4, which is needed for docker engine >= 29
+            // (see https://github.com/testcontainers/testcontainers-java/issues/11212)
             mavenBom SpringBootPlugin.BOM_COORDINATES
         }
     }
@@ -211,9 +223,15 @@ subprojects {
 
     tasks.register('dependencyTree', DependencyReportTask) {}
 
+    // the lombok plugin generates javadoc from delombok-ed sources
+    tasks.named('delombok') {
+        onlyIf { project.hasProperty('javadocEnabled') }
+    }
     javadoc {
         onlyIf { project.hasProperty('javadocEnabled') }
         source = delombok
+        // delombok copies non-java files (e.g. *.proto) which javadoc rejects as sources
+        exclude '**/*.proto'
         failOnError = false
     }
 
@@ -225,7 +243,6 @@ subprojects {
         reportsDir = layout.buildDirectory.dir("./reports/spotbugs").get().asFile
     }
     tasks.withType(SpotBugsTask).configureEach {
-        onlyIf { gradle.taskGraph.hasTask('build') }
         reports {
             html.required = true
             xml.required = false
@@ -240,7 +257,9 @@ subprojects {
         reportsDir = rootProject.layout.buildDirectory.dir("./reports/checkstyle/$project.name").get().asFile
     }
     tasks.withType(Checkstyle).configureEach {
-        onlyIf { gradle.taskGraph.hasTask('build') }
+        // do not check generated sources (e.g. java classes generated from protobuf definitions)
+        def generatedSourcesDir = layout.buildDirectory.dir('generated').get().asFile.toPath()
+        exclude { FileTreeElement element -> element.file.toPath().startsWith(generatedSourcesDir) }
         reports {
             xml.required = false
             html.required = true
@@ -267,10 +286,18 @@ subprojects {
                 'Build-Url',
         ]
     }
+
+    // nebula info (>= 16) takes the scm info of modules from the root project, hence the module source (manifest
+    // entry 'Module-Source', pom property 'nebula_Module_Source') would be empty: set the path of the module instead
+    scminfo {
+        source = '/' + rootDir.toPath().relativize(projectDir.toPath()).toString().replace(File.separatorChar, '/' as char)
+    }
 }
 
 // enable publishing for all subproject except for "example applications"
 configure(subprojects.findAll { project -> project.subprojects.isEmpty() }) {
     apply from: "${project.rootDir}/publish.gradle"
-    apply from: "${project.rootDir}/deploy.gradle"
 }
+
+// deploy all modules from one shared staging directory as a single Maven Central deployment
+apply from: "${project.rootDir}/deploy.gradle"

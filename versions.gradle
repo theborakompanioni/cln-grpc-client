@@ -3,11 +3,11 @@ ext {
     grpcVersion = '1.83.1'
     protobufVersion = '4.36.0'
     protocVersion = protobufVersion
-    lombokVersion = '1.18.46'
+    lombokVersion = '1.18.48'
     findsecbugsPluginVersion = '1.14.0'
-    checkstyleVersion = '12.3.1'
-    protobufGradleVersion = '0.10.0'
-    springBootGradlePluginVersion = '3.4.4'
+    checkstyleVersion = '14.5.0'
+    protobufGradleVersion = '0.10.1'
+    springBootGradlePluginVersion = '3.5.16'
     bitcoinSpringBootStarterVersion = '0.16.0'
 }
 

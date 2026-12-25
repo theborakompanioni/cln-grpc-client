@@ -55,7 +55,7 @@ class ClnGrpcClientIntegrationTest {
     }
 
 
-    /************************************************************
+    /* **********************************************************
      * getinfo
      **/
     @Test
@@ -91,11 +91,11 @@ class ClnGrpcClientIntegrationTest {
         assertThat(response.getAlias(), is("tbk-cln-grpc-client-test"));
         assertThat(response.getNetwork(), is("regtest"));
     }
-    /**
+    /*
      * getinfo - end
      ************************************************************/
 
-    /************************************************************
+    /* **********************************************************
      * listpays
      **/
     @Test
@@ -106,11 +106,11 @@ class ClnGrpcClientIntegrationTest {
         assertThat(response.getPaysCount(), is(0));
         assertThat(response.getPaysList(), hasSize(0));
     }
-    /**
+    /*
      * listpays - end
      ************************************************************/
 
-    /************************************************************
+    /* **********************************************************
      * decode
      **/
     @Test
@@ -165,13 +165,14 @@ class ClnGrpcClientIntegrationTest {
         assertThat(response.getInvoicePaymentHash(), equalTo(ByteString.fromHex("eeb43225b14d0e78dde0cfedc5ac88c63e97770c4c924157bc73bdfccde070d5")));
         assertThat(response.getDescription(), is(""));
         assertThat(response.getInvoiceRelativeExpiry(), is(60));
-        assertThat(response.hasFeatures(), is(true));
+        // cln v25.02 reports bolt12 invoice features in `invoice_features` (`features` is not set anymore)
+        assertThat(response.hasInvoiceFeatures(), is(true));
     }
-    /**
+    /*
      * decode - end
      ************************************************************/
 
-    /************************************************************
+    /* **********************************************************
      * invoice
      **/
     @Test
@@ -187,17 +188,17 @@ class ClnGrpcClientIntegrationTest {
         assertThat(response.getBolt11(), startsWith("lnbcrt"));
         assertThat(response.getPaymentHash(), is(notNullValue()));
     }
-    /**
+    /*
      * invoice - end
      ************************************************************/
 
     /**
-     * gRPC StreamObserver to projectreactor Flux adapter
+     * gRPC StreamObserver to projectreactor Flux adapter.
      *
      * @param <T> type of the objects emitted
      */
     @RequiredArgsConstructor
-    static class EmittingStreamObserver<T> implements StreamObserver<T> {
+    static final class EmittingStreamObserver<T> implements StreamObserver<T> {
 
         @NonNull
         private final FluxSink<T> emitter;
