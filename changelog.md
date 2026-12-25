@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - update lombok from v1.18.30 to v1.18.48
 - update findsecbugs from v1.12.0 to v1.14.0
 - update checkstyle from v10.3.4 to v14.5.0
+- test: update bitcoin-spring-boot-starter from v0.14.0 to v0.16.0
+- test: update testcontainers from v1.20.4 to v1.21.4 (support for docker engine >= 29)
 - test: run integration tests against cln v25.02
 - build: deploy releases and snapshots to maven central with jreleaser, see `deploy.md`
 
