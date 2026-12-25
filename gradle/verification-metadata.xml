@@ -83,6 +83,7 @@
          <trusted-key id="1DBB44E80F61493D6369B5FB95C15058A5EDA4F1">
             <trusting group="com.google.gradle" name="osdetector-gradle-plugin" version="1.7.3"/>
             <trusting group="com.google.protobuf" name="protobuf-gradle-plugin" version="0.10.0"/>
+            <trusting group="com.google.protobuf" name="protobuf-gradle-plugin" version="0.10.1"/>
          </trusted-key>
          <trusted-key id="1EE2E8230365CBF844351FE6134A8CD6A0239B74" group="^com[.]netflix[.]nebula($|([.].*))" regex="true"/>
          <trusted-key id="223D3A74B068ECA354DC385CE126833F9CF64915" group="org.apache.xbean"/>
