@@ -106,3 +106,13 @@ generateProto.dependsOn(processClnProtoFiles)
     fetchClnProtoFiles,
     processClnProtoFiles,
 ].forEach { it -> it.group = clnProtoTaskGroupName }
+
+// do not let spotbugs analyze the classes generated from the cln protobuf definitions (~2000 classes, which take
+// minutes to analyze), but keep them on the aux classpath, so that references from other classes can be resolved.
+tasks.withType(com.github.spotbugs.snom.SpotBugsTask).configureEach { task ->
+    task.classes = task.classDirs.asFileTree.matching {
+        include '**/*.class'
+        exclude 'org/tbk/lightning/cln/grpc/client/**'
+    }
+    task.auxClassPaths.from(task.classDirs)
+}

@@ -112,6 +112,16 @@ subprojects {
         }
     }
 
+    // the spring boot bom must not manage classpaths of code quality tools, e.g. spotbugs needs
+    // a newer commons-lang3 than the bom provides: keep the versions requested by the tools themselves
+    configurations.matching { it.name in ['checkstyle', 'spotbugs', 'spotbugsPlugins'] }.configureEach {
+        resolutionStrategy.eachDependency { details ->
+            if (details.requested.version) {
+                details.useVersion(details.requested.version)
+            }
+        }
+    }
+
     dependencyManagement {
         imports {
             mavenBom SpringBootPlugin.BOM_COORDINATES
@@ -225,7 +235,6 @@ subprojects {
         reportsDir = layout.buildDirectory.dir("./reports/spotbugs").get().asFile
     }
     tasks.withType(SpotBugsTask).configureEach {
-        onlyIf { gradle.taskGraph.hasTask('build') }
         reports {
             html.required = true
             xml.required = false
@@ -240,7 +249,9 @@ subprojects {
         reportsDir = rootProject.layout.buildDirectory.dir("./reports/checkstyle/$project.name").get().asFile
     }
     tasks.withType(Checkstyle).configureEach {
-        onlyIf { gradle.taskGraph.hasTask('build') }
+        // do not check generated sources (e.g. java classes generated from protobuf definitions)
+        def generatedSourcesDir = layout.buildDirectory.dir('generated').get().asFile.toPath()
+        exclude { FileTreeElement element -> element.file.toPath().startsWith(generatedSourcesDir) }
         reports {
             xml.required = false
             html.required = true

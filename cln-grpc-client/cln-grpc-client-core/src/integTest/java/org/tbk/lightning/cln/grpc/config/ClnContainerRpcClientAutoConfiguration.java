@@ -27,7 +27,7 @@ import java.util.concurrent.TimeUnit;
 @Configuration(proxyBeanMethods = false)
 @EnableConfigurationProperties(ClnClientAutoConfigProperties.class)
 @RequiredArgsConstructor
-public class ClnContainerRpcClientAutoConfiguration {
+public final class ClnContainerRpcClientAutoConfiguration {
 
     @NonNull
     private final ClnClientAutoConfigProperties properties;

@@ -55,7 +55,7 @@ class ClnGrpcClientIntegrationTest {
     }
 
 
-    /************************************************************
+    /* **********************************************************
      * getinfo
      **/
     @Test
@@ -91,11 +91,11 @@ class ClnGrpcClientIntegrationTest {
         assertThat(response.getAlias(), is("tbk-cln-grpc-client-test"));
         assertThat(response.getNetwork(), is("regtest"));
     }
-    /**
+    /*
      * getinfo - end
      ************************************************************/
 
-    /************************************************************
+    /* **********************************************************
      * listpays
      **/
     @Test
@@ -106,11 +106,11 @@ class ClnGrpcClientIntegrationTest {
         assertThat(response.getPaysCount(), is(0));
         assertThat(response.getPaysList(), hasSize(0));
     }
-    /**
+    /*
      * listpays - end
      ************************************************************/
 
-    /************************************************************
+    /* **********************************************************
      * decode
      **/
     @Test
@@ -167,11 +167,11 @@ class ClnGrpcClientIntegrationTest {
         assertThat(response.getInvoiceRelativeExpiry(), is(60));
         assertThat(response.hasFeatures(), is(true));
     }
-    /**
+    /*
      * decode - end
      ************************************************************/
 
-    /************************************************************
+    /* **********************************************************
      * invoice
      **/
     @Test
@@ -187,17 +187,17 @@ class ClnGrpcClientIntegrationTest {
         assertThat(response.getBolt11(), startsWith("lnbcrt"));
         assertThat(response.getPaymentHash(), is(notNullValue()));
     }
-    /**
+    /*
      * invoice - end
      ************************************************************/
 
     /**
-     * gRPC StreamObserver to projectreactor Flux adapter
+     * gRPC StreamObserver to projectreactor Flux adapter.
      *
      * @param <T> type of the objects emitted
      */
     @RequiredArgsConstructor
-    static class EmittingStreamObserver<T> implements StreamObserver<T> {
+    static final class EmittingStreamObserver<T> implements StreamObserver<T> {
 
         @NonNull
         private final FluxSink<T> emitter;
