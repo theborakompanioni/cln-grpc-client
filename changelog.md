@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - update findsecbugs from v1.12.0 to v1.14.0
 - update checkstyle from v10.3.4 to v12.3.1
 
+### Fixed
+- build: generated sources were registered with bogus source directories
+
 ## [25.2.0] - 2025-03-09
 Release based on CLN [v25.02](https://github.com/ElementsProject/lightning/releases/tag/v25.02).
 
