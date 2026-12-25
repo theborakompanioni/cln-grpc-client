@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - update findsecbugs from v1.12.0 to v1.14.0
 - update checkstyle from v10.3.4 to v12.3.1
 - test: run integration tests against cln v25.02
+- build: deploy releases and snapshots to maven central with jreleaser, see `deploy.md`
 
 ### Fixed
 - build: generated sources were registered with bogus source directories

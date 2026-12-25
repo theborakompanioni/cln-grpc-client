@@ -5,6 +5,11 @@ on:
     branches:
       - master
       - devel
+  # release tags are built by calling this workflow from deploy.yml
+  workflow_call:
+
+permissions:
+  contents: read
 
 jobs:
 
@@ -24,6 +29,11 @@ jobs:
     strategy:
       matrix:
         java-version-file: [ '.sdkmanrc' ]
+
+    env:
+      # on release tags, use the tag as version (release tags have no "v" prefix, see deploy.md).
+      # must be passed to every gradle invocation, otherwise jars are rebuilt with a development version.
+      RELEASE_VERSION: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
 
     steps:
       - name: Checkout Code
@@ -48,24 +58,17 @@ jobs:
         run: ./gradlew autoLintGradle
 
       - name: Build project
-        run: ./gradlew build spotbugsMain -x test
+        run: ./gradlew build spotbugsMain -x test ${RELEASE_VERSION:+"-Prelease.version=$RELEASE_VERSION"}
 
       - name: Unit Test
-        run: ./gradlew test
+        run: ./gradlew test ${RELEASE_VERSION:+"-Prelease.version=$RELEASE_VERSION"}
 
       - name: Integration Test
-        run: ./gradlew integrationTest
-
-      - name: Publish Candidate
-        if: |
-          startsWith(github.ref, 'refs/tags/v') &&
-          contains(github.ref, '-rc.')
-        run: ./gradlew --info --stacktrace -Prelease.useLastTag=true candidate
+        run: ./gradlew integrationTest ${RELEASE_VERSION:+"-Prelease.version=$RELEASE_VERSION"}
 
       - name: Upload Artifacts
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        if: |
-          startsWith(github.ref, 'refs/tags/v')
+        if: github.ref_type == 'tag'
         with:
           name: Package
           path: ./**/build/libs/*.jar
