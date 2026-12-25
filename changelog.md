@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - update java from v17 to v21
-- update gradle from v8 to v9.7.1
+- update gradle from v8 to v9.9.4
 - update grpc from v1.69.0 to v1.83.1
 - update protobuf from v4.29.2 to v4.36.0
 - update lombok from v1.18.30 to v1.18.46
