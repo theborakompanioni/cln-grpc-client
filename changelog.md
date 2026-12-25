@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- grpc: regenerate using cln v26.12.1
 - update java from v17 to v21
 - update spring-boot from v3.4.0 to v3.5.16
 - update gradle from v8 to v9.9.4
