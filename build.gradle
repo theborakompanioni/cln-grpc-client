@@ -221,9 +221,15 @@ subprojects {
 
     tasks.register('dependencyTree', DependencyReportTask) {}
 
+    // the lombok plugin generates javadoc from delombok-ed sources
+    tasks.named('delombok') {
+        onlyIf { project.hasProperty('javadocEnabled') }
+    }
     javadoc {
         onlyIf { project.hasProperty('javadocEnabled') }
         source = delombok
+        // delombok copies non-java files (e.g. *.proto) which javadoc rejects as sources
+        exclude '**/*.proto'
         failOnError = false
     }
 
