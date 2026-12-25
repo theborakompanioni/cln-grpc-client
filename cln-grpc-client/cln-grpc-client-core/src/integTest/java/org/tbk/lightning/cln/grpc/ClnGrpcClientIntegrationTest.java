@@ -165,7 +165,8 @@ class ClnGrpcClientIntegrationTest {
         assertThat(response.getInvoicePaymentHash(), equalTo(ByteString.fromHex("eeb43225b14d0e78dde0cfedc5ac88c63e97770c4c924157bc73bdfccde070d5")));
         assertThat(response.getDescription(), is(""));
         assertThat(response.getInvoiceRelativeExpiry(), is(60));
-        assertThat(response.hasFeatures(), is(true));
+        // cln v25.02 reports bolt12 invoice features in `invoice_features` (`features` is not set anymore)
+        assertThat(response.hasInvoiceFeatures(), is(true));
     }
     /*
      * decode - end

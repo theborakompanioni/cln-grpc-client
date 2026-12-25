@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - update lombok from v1.18.30 to v1.18.46
 - update findsecbugs from v1.12.0 to v1.14.0
 - update checkstyle from v10.3.4 to v12.3.1
+- test: run integration tests against cln v25.02
 
 ### Fixed
 - build: generated sources were registered with bogus source directories
