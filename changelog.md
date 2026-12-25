@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - build: generated sources were registered with bogus source directories
 - build: checkstyle and spotbugs checks were never executed
+- build: module source in manifest and pom was empty
 
 ## [25.2.0] - 2025-03-09
 Release based on CLN [v25.02](https://github.com/ElementsProject/lightning/releases/tag/v25.02).

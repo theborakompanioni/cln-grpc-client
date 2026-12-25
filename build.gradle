@@ -278,6 +278,12 @@ subprojects {
                 'Build-Url',
         ]
     }
+
+    // nebula info (>= 16) takes the scm info of modules from the root project, hence the module source (manifest
+    // entry 'Module-Source', pom property 'nebula_Module_Source') would be empty: set the path of the module instead
+    scminfo {
+        source = '/' + rootDir.toPath().relativize(projectDir.toPath()).toString().replace(File.separatorChar, '/' as char)
+    }
 }
 
 // enable publishing for all subproject except for "example applications"
