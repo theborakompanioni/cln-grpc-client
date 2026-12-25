@@ -8,14 +8,7 @@
          <trust file=".*-sources[.]jar" regex="true"/>
       </trusted-artifacts>
       <ignored-keys>
-         <ignored-key id="0DE2A6EBAF6DB53F" reason="Key couldn't be downloaded from any key server"/>
-         <ignored-key id="1D0690E353BE126D" reason="Key couldn't be downloaded from any key server"/>
-         <ignored-key id="4A6CE7EBC7F4F54B" reason="Key couldn't be downloaded from any key server"/>
-         <ignored-key id="54A43F3254868410" reason="Key couldn't be downloaded from any key server"/>
          <ignored-key id="74DAFDFD6DAE2441" reason="Key couldn't be downloaded from any key server"/>
-         <ignored-key id="9EB72C54FB72F2A7" reason="Key couldn't be downloaded from any key server"/>
-         <ignored-key id="BFF2EE42C8282E76" reason="Key couldn't be downloaded from any key server"/>
-         <ignored-key id="E126833F9CF64915" reason="Key couldn't be downloaded from any key server"/>
       </ignored-keys>
       <trusted-keys>
          <trusted-key id="015479E1055341431B4545AB72475FD306B9CAB7">
@@ -28,6 +21,7 @@
             <trusting group="org.glassfish.jaxb" name="jaxb-bom" version="4.0.3"/>
             <trusting group="org.glassfish.jaxb" name="jaxb-bom" version="4.0.4"/>
             <trusting group="org.glassfish.jaxb" name="jaxb-bom" version="4.0.5"/>
+            <trusting group="org.glassfish.jaxb" name="jaxb-bom" version="4.0.9"/>
          </trusted-key>
          <trusted-key id="06D34ED6FF73DE368A772A781063FE98BCECB758">
             <trusting group="com.puppycrawl.tools" name="checkstyle" version="10.21.4"/>
@@ -42,12 +36,14 @@
             <trusting group="io.rest-assured" name="rest-assured-bom" version="5.4.0"/>
             <trusting group="io.rest-assured" name="rest-assured-bom" version="5.5.0"/>
             <trusting group="io.rest-assured" name="rest-assured-bom" version="5.5.1"/>
+            <trusting group="io.rest-assured" name="rest-assured-bom" version="5.5.7"/>
             <trusting group="org.awaitility"/>
          </trusted-key>
          <trusted-key id="0B1B71E813C226033B16D8C5F0D228D8FF31B515" group="^io[.]zipkin($|([.].*))" regex="true"/>
          <trusted-key id="0B743A794876D3C78AB542A118D239B1CBCD2236">
             <trusting group="org.glassfish.jersey" name="jersey-bom" version="3.1.1"/>
             <trusting group="org.glassfish.jersey" name="jersey-bom" version="3.1.10"/>
+            <trusting group="org.glassfish.jersey" name="jersey-bom" version="3.1.11"/>
             <trusting group="org.glassfish.jersey" name="jersey-bom" version="3.1.3"/>
             <trusting group="org.glassfish.jersey" name="jersey-bom" version="3.1.5"/>
             <trusting group="org.glassfish.jersey" name="jersey-bom" version="3.1.8"/>
@@ -73,10 +69,12 @@
          <trusted-key id="184454FAD8697760F3E00D2E4A51A45B944FFD51" group="org.apache.tika"/>
          <trusted-key id="19BEAB2D799C020F17C69126B16698A4ADF4D638" group="org.checkerframework" name="checker-qual"/>
          <trusted-key id="1A55F091AD28C07F831FA44D7905DE25C78AD456" group="com.google.protobuf"/>
+         <trusted-key id="1A75005E142192223D6A7C3B76E0008D166740A8" group="org.mongodb" name="mongodb-driver-bom" version="5.5.2"/>
          <trusted-key id="1AA8CF92D409A73393D0B736BFF2EE42C8282E76">
             <trusting group="org.apache.activemq" name="activemq-bom" version="6.1.3"/>
             <trusting group="org.apache.activemq" name="activemq-bom" version="6.1.4"/>
             <trusting group="org.apache.activemq" name="activemq-bom" version="6.1.6"/>
+            <trusting group="org.apache.activemq" name="activemq-bom" version="6.1.8"/>
          </trusted-key>
          <trusted-key id="1CE75171AC34E8E0FB1002D357376543CEF65875" group="com.datastax.oss" name="java-driver-bom" version="4.17.0"/>
          <trusted-key id="1D04A424F505394DBED15D451D0690E353BE126D" group="net.minidev"/>
@@ -135,6 +133,7 @@
             <trusting group="io.opentelemetry" name="opentelemetry-bom" version="1.31.0"/>
             <trusting group="io.opentelemetry" name="opentelemetry-bom" version="1.37.0"/>
             <trusting group="io.opentelemetry" name="opentelemetry-bom" version="1.43.0"/>
+            <trusting group="io.opentelemetry" name="opentelemetry-bom" version="1.49.0"/>
          </trusted-key>
          <trusted-key id="3F2A008A91D11A7FAC4A0786F13D3E721D56BD54" group="org.reflections" name="reflections" version="0.10.2"/>
          <trusted-key id="41CD49B4EF5876F9E9F691DABAC30622339994C4">
@@ -204,12 +203,16 @@
          <trusted-key id="694621A7227D8D5289699830ABE9F3126BB741C1" group="com.google.guava"/>
          <trusted-key id="696B6199A2A9D8C29CE78CC0D041CAD2E452550F" group="com.google.protobuf"/>
          <trusted-key id="6A814B1F869C2BBEAB7CB7271A2A1C94BDE89688" group="org.apache.maven"/>
+         <trusted-key id="6A93161EB1990E8346E7BA2B23738DFD7C40DE43" group="org.xmlunit"/>
          <trusted-key id="6DD3B8C64EF75253BEB2C53AD908A43FB7EC07AC">
             <trusting group="jakarta.activation" name="jakarta.activation-api" version="2.1.2"/>
             <trusting group="jakarta.activation" name="jakarta.activation-api" version="2.1.3"/>
             <trusting group="jakarta.activation" name="jakarta.activation-api" version="2.1.4"/>
          </trusted-key>
-         <trusted-key id="6E7F910017655622A899639EE7D88DB8427DE651" group="org.testcontainers" name="testcontainers" version="1.21.4"/>
+         <trusted-key id="6E7F910017655622A899639EE7D88DB8427DE651">
+            <trusting group="org.testcontainers" name="testcontainers" version="1.21.4"/>
+            <trusting group="org.testcontainers" name="testcontainers-bom" version="1.21.4"/>
+         </trusted-key>
          <trusted-key id="6F538074CCEBF35F28AF9B066A0975F8B1127B83" group="org.jetbrains.kotlin"/>
          <trusted-key id="7616EB882DAF57A11477AAF559A252FB1199D873" group="com.google.code.findbugs" name="jsr305" version="3.0.2"/>
          <trusted-key id="798E2DA37E70DAE0EA9E498CA388C395AAFB80F8" group="io.dropwizard.metrics"/>
@@ -283,6 +286,7 @@
             <trusting group="org.apache.commons"/>
          </trusted-key>
          <trusted-key id="B801E2F8EF035068EC1139CC29579F18FA8FD93B" group="com.google.j2objc" name="j2objc-annotations" version="1.3"/>
+         <trusted-key id="B8CC3E35FFE7FD1BE776F15EA500607F1E9C0457" group="org.apache.pulsar" name="pulsar-client-reactive-bom" version="0.6.0"/>
          <trusted-key id="BC87A3FD0A54480F0BADBEBD21939FF0CA2A6567" group="org.apache.commons" name="commons-parent" version="50"/>
          <trusted-key id="BCA4A1F28F699C64A8778B1D135156BB9CC01C4C" group="org.twitter4j" name="twitter4j-core" version="4.1.2"/>
          <trusted-key id="BCFAFCDCFBA4061F1F6027C6CC85D9CC1857229B" group="org.seleniumhq.selenium" name="selenium-bom" version="4.19.1"/>
@@ -297,6 +301,7 @@
             <trusting group="org.apache.pulsar" name="pulsar-bom" version="3.2.4"/>
             <trusting group="org.apache.pulsar" name="pulsar-bom" version="3.3.2"/>
             <trusting group="org.apache.pulsar" name="pulsar-bom" version="3.3.5"/>
+            <trusting group="org.apache.pulsar" name="pulsar-bom" version="4.0.11"/>
          </trusted-key>
          <trusted-key id="C6F7D1C804C821F49AF3BFC13AD93C3C677A106E">
             <trusting group="io.perfmark" name="perfmark-api" version="0.26.0"/>
@@ -339,6 +344,7 @@
          </trusted-key>
          <trusted-key id="E3A9F95079E84CE201F7CF60BEDE11EAF1164480" group="org.hamcrest"/>
          <trusted-key id="E5C3B1929191DF06136CCB2B164779204E106A76" group="org.javassist" name="javassist" version="3.28.0-GA"/>
+         <trusted-key id="E74BC778A315F77D0E89E42FEE5F0C3805A24B16" group="io.prometheus"/>
          <trusted-key id="E77417AC194160A3FABD04969A259C7EE636C5ED" group="com.google.errorprone"/>
          <trusted-key id="E7DC75FC24FB3C8DFE8086AD3D5839A2262CBBFB">
             <trusting group="org.jetbrains.kotlinx"/>
@@ -355,12 +361,16 @@
          <trusted-key id="F0C6F963AE4C1E0465E5EF4B2E55C136C4729D19" group="^io[.]freefair($|([.].*))" regex="true"/>
          <trusted-key id="F0E31196852A34F8855710BD4A6CE7EBC7F4F54B" group="io.prometheus"/>
          <trusted-key id="F1D5F6A91C86B0702CD0734BCCC55C5167419ADB" group="org.jreleaser"/>
-         <trusted-key id="F23E6F40ED06B8E0B269523C0DE2A6EBAF6DB53F" group="org.seleniumhq.selenium" name="selenium-bom" version="4.14.1"/>
+         <trusted-key id="F23E6F40ED06B8E0B269523C0DE2A6EBAF6DB53F">
+            <trusting group="org.seleniumhq.selenium" name="selenium-bom" version="4.14.1"/>
+            <trusting group="org.seleniumhq.selenium" name="selenium-bom" version="4.31.0"/>
+         </trusted-key>
          <trusted-key id="F254B35617DC255D9344BCFA873A8E86B4372146">
             <trusting group="org.apache"/>
             <trusting group="org.codehaus.plexus"/>
             <trusting group="^org[.]eclipse[.]jetty($|([.].*))" regex="true"/>
          </trusted-key>
+         <trusted-key id="F43BD1DCA7D5F5AFF5BBEC1EA4B9C195907CB45B" group="org.apache.cassandra" name="java-driver-bom" version="4.19.3"/>
          <trusted-key id="F4DD59C90148BDC52BEB90A4530AA5F25C25011F">
             <trusting group="commons-codec"/>
             <trusting group="commons-io"/>

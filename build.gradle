@@ -124,6 +124,8 @@ subprojects {
 
     dependencyManagement {
         imports {
+            // manages testcontainers >= 1.21.4, which is needed for docker engine >= 29
+            // (see https://github.com/testcontainers/testcontainers-java/issues/11212)
             mavenBom SpringBootPlugin.BOM_COORDINATES
         }
     }
