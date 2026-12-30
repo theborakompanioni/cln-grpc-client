@@ -23,6 +23,13 @@ signing {
 
 tasks.withType(Sign).configureEach {
     onlyIf { signingEnabled }
+    // never store signing keys in a configuration cache entry
+    notCompatibleWithConfigurationCache('signing credentials must not be stored in the configuration cache')
+}
+
+tasks.withType(GenerateMavenPom).configureEach {
+    // the nebula maven-publish plugin captures the project and its configurations in the pom
+    notCompatibleWithConfigurationCache('nebula maven-publish plugin is not compatible with the configuration cache')
 }
 
 publishing {
@@ -45,9 +52,9 @@ publishing {
 
     repositories {
         maven {
-            // creates a task `publishNebulaPublicationToStagingDeployRepository`
-            it.name = 'StagingDeploy'
-            // shared by all modules, so `jreleaserDeploy` (root project) uploads them as a single deployment
+            // creates task 'publishNebulaPublicationToStagingDeployRepository'
+            // all modules publish to the same staging repository, which is deployed with jreleaser (see deploy.gradle)
+            name = 'StagingDeploy'
             url = rootProject.layout.buildDirectory.dir('staging-deploy')
         }
     }

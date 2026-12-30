@@ -55,7 +55,7 @@ Deploy a release (notice param `signing.password`):
     jreleaserDeploy
 ```
 
-Add `--dryrun` to `jreleaserDeploy` to verify everything without uploading anything.
+Add `--dryrun` to `jreleaserDeploy` to check a deployment without uploading anything (missing signatures are not detected).
 
 For signing with a local keyring, in your local `~/.gradle/gradle.properties` you need
 ```properties
