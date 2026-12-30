@@ -27,6 +27,7 @@ dependencies {
 def clnProtoTaskGroupName = 'CLN'
 def protoOriginalTarget = layout.projectDirectory.dir("src/main/resources/cln/cln-grpc/proto")
 def protoProcessedTarget = layout.projectDirectory.dir("src/main/java/org/tbk/lightning/cln/grpc/client")
+// task actions must not call methods of the build script (e.g. 'mkdir'), which breaks the configuration cache
 
 def clnProtoFiles = [
         'node.proto',
@@ -34,22 +35,18 @@ def clnProtoFiles = [
 ]
 
 tasks.register('prepareClnProtoDirs') {
-    mustRunAfter clean
+    // with the configuration cache, tasks run in the declared order only, not in the one of the command line
+    mustRunAfter clean, 'cleanClnProtoDirs'
     outputs.upToDateWhen { protoOriginalTarget.asFile.exists() && protoProcessedTarget.asFile.exists() }
 
     doLast {
-        mkdir("${protoOriginalTarget.asFile}")
-        mkdir("${protoProcessedTarget.asFile}")
+        protoOriginalTarget.asFile.mkdirs()
+        protoProcessedTarget.asFile.mkdirs()
     }
 }
 
-tasks.register('cleanClnProtoDirs') {
-    outputs.upToDateWhen { !protoOriginalTarget.asFile.exists() && !protoProcessedTarget.asFile.exists() }
-
-    doLast {
-        delete("${protoOriginalTarget.asFile}")
-        delete("${protoProcessedTarget.asFile}")
-    }
+tasks.register('cleanClnProtoDirs', Delete) {
+    delete protoOriginalTarget, protoProcessedTarget
 }
 
 tasks.register('fetchClnProtoFiles') {
@@ -74,21 +71,28 @@ tasks.register('fetchClnProtoFiles') {
     }
 }
 
-tasks.register('processClnProtoFiles', Copy) {
+// not a 'Copy' task: files that are only fetched during the build would be missing in the configuration cache
+tasks.register('processClnProtoFiles') {
     dependsOn prepareClnProtoDirs, fetchClnProtoFiles, processResources
 
-    from protoOriginalTarget
-    into protoProcessedTarget
-    filter(line -> line
-            .replaceAll("package cln;", """
+    inputs.files(clnProtoFiles.collect { protoOriginalTarget.file(it) })
+    outputs.files(clnProtoFiles.collect { protoProcessedTarget.file(it) })
+
+    doLast {
+        clnProtoFiles.each {
+            protoProcessedTarget.file(it).asFile.text = protoOriginalTarget.file(it).asFile.text
+                    .replaceAll("package cln;", """
 package cln;
 option java_package = "org.tbk.lightning.cln.grpc.client";
 option java_multiple_files = true;
             """)
-            .replaceAll("import \"primitives.proto\";", "import \"org/tbk/lightning/cln/grpc/client/primitives.proto\";"))
+                    .replaceAll("import \"primitives.proto\";", "import \"org/tbk/lightning/cln/grpc/client/primitives.proto\";")
+        }
+    }
 }
 
 generateProto.dependsOn(processClnProtoFiles)
+processResources.mustRunAfter(fetchClnProtoFiles)
 
 // run the integration tests against the cln version the client is generated from (system properties take
 // precedence over application-test.yml). the official image is tagged like the cln releases, e.g. `v26.12.1`.

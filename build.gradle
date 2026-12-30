@@ -74,13 +74,11 @@ allprojects {
 configure(rootProject) {
     defaultTasks 'clean', 'build', 'integrationTest'
 
-    tasks.register('clean').configure {
-        doLast {
-            delete fileTree("${rootProject.projectDir}") {
-                include '**/*.log'
-                include '**/*.log.*.gz'
-                include '**/*.log.*.tmp'
-            }
+    tasks.register('clean', Delete) {
+        delete fileTree("${rootProject.projectDir}") {
+            include '**/*.log'
+            include '**/*.log.*.gz'
+            include '**/*.log.*.tmp'
         }
     }
 }
@@ -224,11 +222,12 @@ subprojects {
     tasks.register('dependencyTree', DependencyReportTask) {}
 
     // the lombok plugin generates javadoc from delombok-ed sources
+    def javadocEnabled = project.hasProperty('javadocEnabled')
     tasks.named('delombok') {
-        onlyIf { project.hasProperty('javadocEnabled') }
+        enabled = javadocEnabled
     }
     javadoc {
-        onlyIf { project.hasProperty('javadocEnabled') }
+        enabled = javadocEnabled
         source = delombok
         // delombok copies non-java files (e.g. *.proto) which javadoc rejects as sources
         exclude '**/*.proto'
