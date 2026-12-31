@@ -43,7 +43,7 @@ The deploy job waits for approval in the environment `maven-central`.
 ## Locally
 Deploy a snapshot:
 ```sh
-./gradlew --no-parallel -Prelease.version=25.3.0-SNAPSHOT -PjavadocEnabled \
+./gradlew --no-parallel --no-configuration-cache -Prelease.version=25.3.0-SNAPSHOT -PjavadocEnabled \
     clean assemble \
     publishNebulaPublicationToStagingDeployRepository \
     jreleaserDeploy
@@ -51,7 +51,7 @@ Deploy a snapshot:
 
 Deploy a release (notice param `signing.password`):
 ```sh
-./gradlew --no-parallel -Prelease.version=25.3.0 -PjavadocEnabled \
+./gradlew --no-parallel --no-configuration-cache -Prelease.version=25.3.0 -PjavadocEnabled \
     clean assemble \
     sign -Psigning.password=secret \
     publishNebulaPublicationToStagingDeployRepository \
