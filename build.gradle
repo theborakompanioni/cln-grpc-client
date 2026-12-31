@@ -252,6 +252,8 @@ subprojects {
         toolVersion = "${rootProject.ext.checkstyleVersion}"
         configFile = rootProject.file('./checkstyle.xml')
         maxErrors = 0
+        // checkstyle.xml reports violations with severity 'warning': fail the build on any of them
+        maxWarnings = 0
         ignoreFailures = false
         reportsDir = rootProject.layout.buildDirectory.dir("./reports/checkstyle/$project.name").get().asFile
     }
