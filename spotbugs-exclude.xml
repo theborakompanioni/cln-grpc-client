@@ -21,29 +21,30 @@
     </Match>
 
     <Match>
-        <!-- disable some known risks or minor warnings in test classes -->
-        <Class name="~.*Test"/>
-        <!-- disable minor 'include CRLF characters into log messages' warning in test classes -->
+        <!-- disable some known risks or minor warnings in example apps -->
+        <Package name="~org\.tbk\..*\.example\.?.*"/>
+        <Or>
+            <!-- disable 'Persistent objects should never be returned by APIs.' warning in example apps -->
+            <Bug pattern="ENTITY_LEAK"/>
+            <!-- disable 'Spring CSRF protection disabled' warning in example apps -->
+            <Bug pattern="SPRING_CSRF_PROTECTION_DISABLED"/>
+        </Or>
+    </Match>
+
+    <Match>
+        <Or>
+            <!-- all classes named '*Api' or '*Ctrl' are known to be Spring endpoints and should not be reported -->
+            <Class name="~.*Api"/>
+            <Class name="~.*Ctrl"/>
+        </Or>
+        <Bug pattern="SPRING_ENDPOINT"/>
+    </Match>
+
+    <!-- exceptions of this project -->
+
+    <Match>
+        <!-- logged values are a grpc channel and its errors -->
+        <Class name="org.tbk.lightning.cln.grpc.config.ClnContainerRpcClientAutoConfiguration"/>
         <Bug pattern="CRLF_INJECTION_LOGS"/>
     </Match>
-
-    <Match>
-        <!-- spring configuration classes keep references to injected (mutable) configuration properties by design -->
-        <Class name="~.*Configuration"/>
-        <Bug pattern="EI_EXPOSE_REP2"/>
-    </Match>
-
-    <Match>
-        <!-- prevents protobuf false positives, e.g. 'Useless control flow' in generated builder classes -->
-        <Class name="~.*\$Builder"/>
-        <Method name="maybeForceBuilderInitialization"/>
-        <Bug pattern="UCF_USELESS_CONTROL_FLOW"/>
-    </Match>
-
-    <Match>
-        <!-- prevents false positives in constructors of domain classes extending org.springframework.data.domain.AbstractAggregateRoot -->
-        <Method name="&lt;init&gt;"/>
-        <Bug pattern="RV_RETURN_VALUE_IGNORED_NO_SIDE_EFFECT"/>
-    </Match>
-
 </FindBugsFilter>
